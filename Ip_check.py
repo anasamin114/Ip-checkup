@@ -1,0 +1,22 @@
+import zlib, base64, marshal, sys
+from cryptography.fernet import Fernet
+
+print("=== Encrypted Script Loader ===")
+key_input = input("Enter Key: ").strip()
+
+try:
+    key = key_input.encode() if not key_input.startswith("b'") else eval(key_input)
+    fernet = Fernet(key)
+    
+    payload = "Z0FBQUFBQnFQb1B5d293dUNNNmN5anBPdVVpenlEc0ZleElCZ1o4QldOSDhGVXBnX2FaOWJxek8tOFJ5bjZPT1dfdFY4dG5aNVNUTTA0blJCbi1VeTZWR1Q4VS03dFQ0TUhUTnh1c3QtYklZczIwZ0M0elQ1aWtJd0Y2Y2lSYjJnTE5NRzltcnVoVlVYeXZMOGlvSm1HTHVUQjRZY19aZ0E1M2ZxSlh2M2ZSU2NzU09TOWpsRTFiUWR1a0RNSmR1NHEtY0s3bFp1aTlxVng0TFNNeVVVdGpPSksyWGx4V0ZfXzEtakNHWG12U3BYLUJLak9nSElSMkxUaXE5dExHcEppS1VLVzl4OXRkTXNsLTlUYlJZV2lSZlROdkcxbzBSSkQzLTV1SllrOEZsWkJrQnZjV0lDbWU3U2p2czlGMmxuT0QzR2JaS3R0S1lYZmE2WlZFdmZWLXlvY2Z1dFdlalBHdnA1NzQyWk9DdEJSRDkxbllzSlZVeFc1QjB4R0l5dlh1elo1T2Y2amRIZjhvbHNoVU03Y21XcGhjaHZHWGtlQkZlOVRGT2ZKOXZ5cjJIb09KWkhnd1BfeS13VVN3VzVpa3FqQmJkdS1EZ25tYzdIV2hzeklPWGpjLVJlR3hXWVhLb0k4MG5fSG9XUUd2Q0Y2QmEwT1dTNjJwclctUkQzbWNzS0doU2RKeWd3UWlUeG9sTUR4WUZFZVdvTTVXbGttOElRNTZOb2xCUjBHNHdzbEM1MFRhNE5UbVBOcTRZaVZLYVZ4eWtlbTd5R3JnNkJidzhDcXVJYlQ5RkpKaDlma1ltczNSM1JRRU9aLXo0RVpTRWg2TFNjU0xNNFowNlVxdERSLUMzOUtSdFR3RWMyZHF5VVRGVlBTRW9WYzk2ajh1VGU2WHd1NTg5TlB0SHZEd2cwMFI1MlUtc0dYS3RfaXhZWG1PZXJSRHd3UnJubjRGNTA4bDVuTmhqbFFUUjNtaS1Sa29uZ2c1N3Q0dm1tZ3UtcHVoZlBjZFp3ZEI3Q2hQVjFmN2pqdEdUU0JrNHlnQUhTMERNXzA0UWNLckpjYlllMlczdDJvaC16Wk1ZNnZTYmotc21VWk1yU1ZuYWZnazF3YVVFTDk2dndZMi1iTjJ1eVEwRk9QTWdjeFpCbXZtNjRVV3pJU2hkWkw5dzcxTDFSZTQ3eHZlaFdaSUVxSVhUTFVLTXBmcDNMZGw3Z3Jhc2laWUJOeGlGTExYSjQyUm9aMmllR1NxZVRsT01sWmVXRFVDSUw0SzBrUVB3M1BvWXhyWUEzYTh6UDNxa090WFluTDFaRUY5S3U2eVJrUUowUEFpTTR6UFdaNXE5Q1J6ck5VWi1zbllMd2Z1bDg1cE1oaV9YWkloSlpVbDBFV0JGaVNDa2NBUDBwUU9ZSEpTZkNOcVg3LVhiUXlwRnRDWmh6dE1tZGhNbldQU3JmM3JhNGZ4QXctNnQ="
+
+    decrypted = fernet.decrypt(base64.b64decode(payload))
+    decompressed = zlib.decompress(decrypted)
+    code_obj = marshal.loads(decompressed)
+    
+    exec(code_obj)
+    
+except Exception as e:
+    print("❌ Wrong Key or Decryption Failed!")
+    print("Error:", str(e))
+    sys.exit(1)
